@@ -1,0 +1,113 @@
+{% extends "base.html" %}
+
+{% block title %}Farmers{% endblock %}
+{% block header %}Farmer Management{% endblock %}
+
+{% block content %}
+<div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-6">
+    <!-- Search and Filters -->
+    <div class="flex flex-1 items-center gap-3">
+        <form action="{{ url_for('farmer_list') }}" method="GET" class="flex-1 flex gap-2">
+            <div class="relative flex-1 max-w-md">
+                <span class="absolute inset-y-0 left-0 pl-3 flex items-center text-gray-400">
+                    <i class="fas fa-search"></i>
+                </span>
+                <input type="text" name="search" value="{{ search }}" class="form-input pl-10" placeholder="Search by name, ID or village...">
+            </div>
+            <button type="submit" class="btn btn-primary px-6">Search</button>
+        </form>
+    </div>
+
+    <!-- Actions -->
+    <a href="{{ url_for('farmer_create') }}" class="btn btn-primary">
+        <i class="fas fa-plus mr-2"></i> Add New Farmer
+    </a>
+</div>
+
+<!-- Filter Tabs -->
+<div class="flex border-b border-gray-200 mb-6">
+    <a href="{{ url_for('farmer_list', status='all', search=search) }}" class="px-6 py-3 text-sm font-medium {{ 'border-b-2 border-emerald-600 text-emerald-600' if status == 'all' else 'text-gray-500 hover:text-gray-700' }}">
+        All Farmers
+    </a>
+    <a href="{{ url_for('farmer_list', status='active', search=search) }}" class="px-6 py-3 text-sm font-medium {{ 'border-b-2 border-emerald-600 text-emerald-600' if status == 'active' else 'text-gray-500 hover:text-gray-700' }}">
+        Active
+    </a>
+    <a href="{{ url_for('farmer_list', status='inactive', search=search) }}" class="px-6 py-3 text-sm font-medium {{ 'border-b-2 border-emerald-600 text-emerald-600' if status == 'inactive' else 'text-gray-500 hover:text-gray-700' }}">
+        Inactive
+    </a>
+</div>
+
+<!-- Farmers Table -->
+<div class="table-container">
+    <table>
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Name</th>
+                <th>Village</th>
+                <th>Phone</th>
+                <th>Total Entries</th>
+                <th>Status</th>
+                <th class="text-right">Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for farmer in farmers %}
+            <tr>
+                <td class="font-mono text-xs font-bold text-gray-400">{{ farmer.farmer_id }}</td>
+                <td>
+                    <div class="flex items-center">
+                        <img src="https://ui-avatars.com/api/?name={{ farmer.name }}&background=EBFBEE&color=10B981" class="w-8 h-8 rounded-full mr-3">
+                        <span class="font-medium text-gray-900">{{ farmer.name }}</span>
+                    </div>
+                </td>
+                <td class="text-sm text-gray-600">{{ farmer.address.village }}</td>
+                <td class="text-sm text-gray-600">{{ farmer.phone }}</td>
+                <td class="text-sm text-gray-600">{{ farmer.collections|length }}</td>
+                <td>
+                    {% if farmer.is_active %}
+                    <span class="px-2 py-1 text-xs font-semibold rounded-full bg-green-100 text-green-800">Active</span>
+                    {% else %}
+                    <span class="px-2 py-1 text-xs font-semibold rounded-full bg-red-100 text-red-800">Inactive</span>
+                    {% endif %}
+                </td>
+                <td class="text-right space-x-2">
+                    <a href="{{ url_for('farmer_view', farmer_id=farmer.farmer_id) }}" class="text-blue-600 hover:text-blue-900" title="View Details">
+                        <i class="fas fa-eye"></i>
+                    </a>
+                    <a href="{{ url_for('farmer_edit', farmer_id=farmer.farmer_id) }}" class="text-emerald-600 hover:text-emerald-900" title="Edit">
+                        <i class="fas fa-edit"></i>
+                    </a>
+                    {% if farmer.is_active %}
+                    <form action="{{ url_for('farmer_delete', farmer_id=farmer.farmer_id) }}" method="POST" class="inline" onsubmit="return confirm('Are you sure you want to deactivate this farmer?')">
+                        <button type="submit" class="text-red-600 hover:text-red-900" title="Deactivate">
+                            <i class="fas fa-trash-alt"></i>
+                        </button>
+                    </form>
+                    {% endif %}
+                </td>
+            </tr>
+            {% else %}
+            <tr>
+                <td colspan="7" class="px-6 py-12 text-center">
+                    <div class="flex flex-col items-center">
+                        <i class="fas fa-users-slash text-4xl text-gray-200 mb-4"></i>
+                        <p class="text-gray-500">No farmers found matching your search.</p>
+                        <a href="{{ url_for('farmer_list') }}" class="text-emerald-600 mt-2 hover:underline">Clear all filters</a>
+                    </div>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+
+<!-- Pagination (Placeholder) -->
+<div class="mt-6 flex items-center justify-between">
+    <p class="text-sm text-gray-500">Showing <span class="font-medium">{{ farmers|length }}</span> farmers</p>
+    <div class="flex space-x-2">
+        <button disabled class="px-3 py-1 border border-gray-300 rounded-md text-gray-400 cursor-not-allowed">Previous</button>
+        <button disabled class="px-3 py-1 border border-gray-300 rounded-md text-gray-400 cursor-not-allowed">Next</button>
+    </div>
+</div>
+{% endblock %}

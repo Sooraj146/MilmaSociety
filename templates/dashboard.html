@@ -1,0 +1,93 @@
+{% extends "base.html" %}
+
+{% block title %}Dashboard{% endblock %}
+{% block header %}Overview{% endblock %}
+
+{% block content %}
+<!-- Stats Grid -->
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
+    <!-- Card 1: Today's Collection -->
+    <div class="stat-card">
+        <div class="flex items-center justify-between mb-4">
+            <div class="w-12 h-12 bg-blue-50 rounded-xl flex items-center justify-center text-blue-600 text-xl">
+                <i class="fas fa-tint"></i>
+            </div>
+            <span id="litersChange" class="text-xs font-semibold px-2 py-1 rounded-full"></span>
+        </div>
+        <h3 class="text-gray-500 text-sm font-medium">Today's Collection</h3>
+        <p class="text-2xl font-bold text-gray-800"><span id="todayLiters">0</span> L</p>
+        <p class="text-xs text-gray-400 mt-2">vs <span id="yesterdayLiters">0</span> L yesterday</p>
+    </div>
+
+    <!-- Card 2: Farmers Today -->
+    <div class="stat-card">
+        <div class="flex items-center justify-between mb-4">
+            <div class="w-12 h-12 bg-purple-50 rounded-xl flex items-center justify-center text-purple-600 text-xl">
+                <i class="fas fa-users"></i>
+            </div>
+        </div>
+        <h3 class="text-gray-500 text-sm font-medium">Farmers Supplied</h3>
+        <p class="text-2xl font-bold text-gray-800" id="todayFarmers">0</p>
+        <p class="text-xs text-gray-400 mt-2">Active: <span id="activeFarmers">0</span> Farmers</p>
+    </div>
+
+    <!-- Card 3: Avg Fat -->
+    <div class="stat-card">
+        <div class="flex items-center justify-between mb-4">
+            <div class="w-12 h-12 bg-amber-50 rounded-xl flex items-center justify-center text-amber-600 text-xl">
+                <i class="fas fa-percentage"></i>
+            </div>
+        </div>
+        <h3 class="text-gray-500 text-sm font-medium">Avg Fat Content</h3>
+        <p class="text-2xl font-bold text-gray-800" id="todayAvgFat">0%</p>
+        <p class="text-xs text-gray-400 mt-2">Target: 4.2%</p>
+    </div>
+
+    <!-- Card 4: Month Total -->
+    <div class="stat-card">
+        <div class="flex items-center justify-between mb-4">
+            <div class="w-12 h-12 bg-emerald-50 rounded-xl flex items-center justify-center text-emerald-600 text-xl">
+                <i class="fas fa-wallet"></i>
+            </div>
+            <span id="amountChange" class="text-xs font-semibold px-2 py-1 rounded-full"></span>
+        </div>
+        <h3 class="text-gray-500 text-sm font-medium">This Month Total</h3>
+        <p class="text-2xl font-bold text-gray-800" id="monthTotal">₹0</p>
+        <p class="text-xs text-gray-400 mt-2">Last Month: ₹<span id="lastMonthTotal">0</span></p>
+    </div>
+</div>
+
+<!-- Charts Row -->
+<div class="grid grid-cols-1 lg:grid-cols-4 gap-8 mb-8">
+    <!-- Main Trend Chart -->
+    <div class="lg:col-span-3 bg-white p-6 rounded-2xl shadow-sm">
+        <div class="flex items-center justify-between mb-6">
+            <h3 class="text-lg font-bold text-gray-800">Collection Trend (Last 30 Days)</h3>
+            <div class="flex space-x-2">
+                <button class="text-xs bg-emerald-600 text-white px-3 py-1 rounded-md transition-colors">Daily</button>
+            </div>
+        </div>
+        <div class="h-96">
+            <canvas id="trendChart"></canvas>
+        </div>
+    </div>
+
+    <!-- Quick Actions -->
+    <div class="flex flex-col space-y-6">
+        <div class="bg-white p-6 rounded-2xl shadow-sm flex-1">
+            <h3 class="text-lg font-bold text-gray-800 mb-4">Quick Actions</h3>
+            <div class="grid grid-cols-1 gap-3">
+                <a href="{{ url_for('collection_add') }}" class="btn btn-primary w-full py-3">
+                    <i class="fas fa-plus-circle mr-2"></i> Add Collection
+                </a>
+                <a href="{{ url_for('collection_bulk_add') }}" class="btn bg-blue-600 hover:bg-blue-700 text-white w-full py-3">
+                    <i class="fas fa-layer-group mr-2"></i> Bulk Entry Mode
+                </a>
+                <a href="{{ url_for('report_payment_statement') }}" class="btn bg-gray-100 hover:bg-gray-200 text-gray-700 w-full py-3">
+                    <i class="fas fa-file-invoice mr-2"></i> Generate Statement
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

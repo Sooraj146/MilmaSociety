@@ -1,0 +1,6 @@
+flask
+pymongo
+xhtml2pdf
+werkzeug
+python-dotenv
+reportlab

@@ -1,0 +1,121 @@
+{% extends "base.html" %}
+
+{% block title %}Daily Report{% endblock %}
+{% block header %}Collection Summary Report{% endblock %}
+
+{% block content %}
+<div class="mb-8 bg-white p-6 rounded-2xl shadow-sm">
+    <form action="{{ url_for('report_daily') }}" method="POST" class="flex flex-col md:flex-row gap-6 items-end">
+        <div class="w-full md:w-64">
+            <label class="block text-sm font-medium text-gray-700 mb-1">Select Date</label>
+            <input type="date" name="date" value="{{ date }}" required class="form-input">
+        </div>
+        <div class="flex-1">
+            <button type="submit" class="btn btn-primary px-8">
+                <i class="fas fa-search mr-2"></i> Generate Report
+            </button>
+        </div>
+        <div class="flex space-x-2">
+            <button type="button" onclick="window.print()" class="btn bg-white border border-gray-300 text-gray-700">
+                <i class="fas fa-print mr-2"></i> Print Report
+            </button>
+        </div>
+    </form>
+</div>
+
+<div class="grid grid-cols-1 md:grid-cols-4 gap-6 mb-8">
+    <div class="stat-card">
+        <h3 class="text-gray-500 text-xs font-bold uppercase tracking-wider mb-1">Total Liters</h3>
+        <p class="text-2xl font-black text-gray-800">{{ totals.liters|round(1) }} L</p>
+    </div>
+    <div class="stat-card">
+        <h3 class="text-gray-500 text-xs font-bold uppercase tracking-wider mb-1">Total Amount</h3>
+        <p class="text-2xl font-black text-emerald-600">₹{{ totals.amount|round(2) }}</p>
+    </div>
+    <div class="stat-card">
+        <h3 class="text-gray-500 text-xs font-bold uppercase tracking-wider mb-1">Total Farmers</h3>
+        <p class="text-2xl font-black text-gray-800">{{ totals.farmers }}</p>
+    </div>
+    <div class="stat-card">
+        <h3 class="text-gray-500 text-xs font-bold uppercase tracking-wider mb-1">Average Fat %</h3>
+        <p class="text-2xl font-black text-amber-600">{{ totals.avg_fat|round(2) }}%</p>
+    </div>
+</div>
+
+<div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+    <!-- Shift Breakdown -->
+    <div class="bg-white rounded-2xl shadow-sm overflow-hidden">
+        <div class="px-6 py-5 border-b border-gray-100 bg-gray-50">
+            <h3 class="text-lg font-bold text-gray-800">Shift-wise Summary</h3>
+        </div>
+        <div class="overflow-x-auto">
+            <table class="min-w-full">
+                <thead>
+                    <tr>
+                        <th>Shift</th>
+                        <th class="text-center">Farmers</th>
+                        <th class="text-center">Liters</th>
+                        <th class="text-center">Avg Fat</th>
+                        <th class="text-right">Amount</th>
+                    </tr>
+                </thead>
+                <tbody class="divide-y divide-gray-100">
+                    {% for shift in shift_stats %}
+                    <tr>
+                        <td>
+                            <span class="px-3 py-1 text-xs font-bold rounded-full uppercase {{ 'bg-green-100 text-green-700' if shift._id == 'morning' else 'bg-purple-100 text-purple-700' }}">
+                                {{ shift._id }}
+                            </span>
+                        </td>
+                        <td class="text-center text-sm font-medium text-gray-700">{{ shift.farmer_count }}</td>
+                        <td class="text-center text-sm font-medium text-gray-700">{{ shift.total_liters|round(1) }} L</td>
+                        <td class="text-center text-sm text-gray-600">{{ shift.avg_fat|round(2) }}%</td>
+                        <td class="text-right text-sm font-bold text-gray-900">₹{{ shift.total_amount|round(2) }}</td>
+                    </tr>
+                    {% else %}
+                    <tr>
+                        <td colspan="5" class="px-6 py-12 text-center text-gray-400 italic">No collections on this date.</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <!-- Shift Pie Chart -->
+    <div class="bg-white p-6 rounded-2xl shadow-sm">
+        <h3 class="text-lg font-bold text-gray-800 mb-6">Volume Distribution</h3>
+        <div class="h-64 relative">
+            <canvas id="shiftPieChart"></canvas>
+        </div>
+    </div>
+</div>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    const shiftData = {{ shift_stats|tojson }};
+    const ctx = document.getElementById('shiftPieChart').getContext('2d');
+    
+    new Chart(ctx, {
+        type: 'doughnut',
+        data: {
+            labels: shiftData.map(s => s._id.charAt(0).toUpperCase() + s._id.slice(1)),
+            datasets: [{
+                data: shiftData.map(s => s.total_liters),
+                backgroundColor: ['#10B981', '#8B5CF6'],
+                borderWidth: 0,
+                hoverOffset: 4
+            }]
+        },
+        options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+                legend: { position: 'bottom' }
+            },
+            cutout: '70%'
+        }
+    });
+});
+</script>
+{% endblock %}

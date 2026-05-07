@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <style>
+        @page {
+            size: A4;
+            margin: 2cm;
+        }
+        body {
+            font-family: Arial, sans-serif;
+            color: #333;
+            line-height: 1.4;
+        }
+        .header {
+            text-align: center;
+            border-bottom: 2px solid #059669;
+            padding-bottom: 20px;
+            margin-bottom: 30px;
+        }
+        .society-name {
+            font-size: 24pt;
+            font-weight: bold;
+            color: #059669;
+            margin: 0;
+        }
+        .society-details {
+            font-size: 10pt;
+            color: #666;
+            margin: 5px 0;
+        }
+        .statement-title {
+            font-size: 16pt;
+            font-weight: bold;
+            margin-top: 10px;
+            text-transform: uppercase;
+        }
+        .info-grid {
+            width: 100%;
+            margin-bottom: 30px;
+        }
+        .info-box {
+            width: 48%;
+            vertical-align: top;
+        }
+        .label {
+            font-size: 8pt;
+            font-weight: bold;
+            color: #999;
+            text-transform: uppercase;
+        }
+        .value {
+            font-size: 11pt;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 30px;
+        }
+        th {
+            background-color: #f3f4f6;
+            border-bottom: 1px solid #ddd;
+            padding: 10px;
+            text-align: left;
+            font-size: 9pt;
+            font-weight: bold;
+        }
+        td {
+            padding: 8px 10px;
+            border-bottom: 1px solid #eee;
+            font-size: 9pt;
+        }
+        .text-right { text-align: right; }
+        .text-center { text-align: center; }
+        .footer-summary {
+            background-color: #f0fdf4;
+            font-weight: bold;
+        }
+        .total-row {
+            font-size: 14pt;
+            color: #059669;
+            border-top: 2px solid #059669;
+        }
+        .payout-box {
+            margin-top: 40px;
+            padding: 20px;
+            background-color: #f9fafb;
+            border: 1px solid #ddd;
+            text-align: right;
+        }
+        .footer-text {
+            margin-top: 50px;
+            font-size: 8pt;
+            color: #999;
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1 class="society-name">MILMA COOPERATIVE SOCIETY</h1>
+        <p class="society-details">Reg No: K-1234/56 | Ernakulam District, Kerala</p>
+        <p class="statement-title">Milk Payment Statement</p>
+    </div>
+
+    <table class="info-grid">
+        <tr>
+            <td class="info-box" style="border:none">
+                <div class="label">Farmer Name</div>
+                <div class="value">{{ statement.farmer_name }}</div>
+                <div class="label">Farmer ID</div>
+                <div class="value">{{ statement.farmer_id }}</div>
+                <div class="label">Address</div>
+                <div class="value">
+                    {{ statement.address.village }}, {{ statement.address.district }}
+                </div>
+            </td>
+            <td class="info-box" style="border:none; text-align:right">
+                <div class="label">Statement Period</div>
+                <div class="value">{{ start_date.strftime('%d %b %Y') }} - {{ end_date.strftime('%d %b %Y') }}</div>
+                <div class="label">Bank Account</div>
+                <div class="value">{{ statement.bank_details.bank_name }}</div>
+                <div class="value">A/c No: {{ statement.bank_details.account_number }}</div>
+            </td>
+        </tr>
+    </table>
+
+    <table>
+        <thead>
+            <tr>
+                <th>Date</th>
+                <th>Shift</th>
+                <th class="text-center">Qty (L)</th>
+                <th class="text-center">Fat %</th>
+                <th class="text-center">Grade</th>
+                <th class="text-right">Rate</th>
+                <th class="text-right">Amount</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for entry in statement.entries %}
+            <tr>
+                <td>{{ entry.date.strftime('%d-%m-%Y') }}</td>
+                <td>{{ entry.shift|capitalize }}</td>
+                <td class="text-center">{{ entry.quantity_liters }}</td>
+                <td class="text-center">{{ entry.fat_content }}%</td>
+                <td class="text-center">{{ entry.quality_grade }}</td>
+                <td class="text-right">₹{{ entry.rate_per_liter|round(2) }}</td>
+                <td class="text-right">₹{{ entry.amount|round(2) }}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+        <tfoot>
+            <tr class="footer-summary">
+                <td colspan="2">TOTALS</td>
+                <td class="text-center">{{ statement.total_liters|round(1) }} L</td>
+                <td class="text-center">{{ statement.avg_fat|round(2) }}%</td>
+                <td colspan="2"></td>
+                <td class="text-right">₹{{ statement.total_amount|round(2) }}</td>
+            </tr>
+        </tfoot>
+    </table>
+
+    <div class="payout-box">
+        <span class="label">Net Payable Amount</span><br>
+        <span class="society-name">₹{{ statement.total_amount|round(2) }}</span>
+    </div>
+
+    <div class="footer-text">
+        This is a computer-generated document and does not require a physical signature.<br>
+        &copy; 2024 Milma Dairy Cooperative Management System
+    </div>
+</body>
+</html>

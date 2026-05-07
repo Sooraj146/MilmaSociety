@@ -1,0 +1,97 @@
+{% extends "base.html" %}
+
+{% block title %}Add New Farmer{% endblock %}
+{% block header %}Create Farmer Profile{% endblock %}
+
+{% block content %}
+<div class="max-w-4xl mx-auto">
+    <div class="mb-6">
+        <a href="{{ url_for('farmer_list') }}" class="text-emerald-600 hover:text-emerald-800 flex items-center text-sm font-medium">
+            <i class="fas fa-arrow-left mr-2"></i> Back to Farmer List
+        </a>
+    </div>
+
+    <form action="{{ url_for('farmer_create') }}" method="POST" class="space-y-8">
+        <!-- Section 1: Personal Information -->
+        <div class="bg-white rounded-2xl shadow-sm p-6">
+            <h3 class="text-lg font-bold text-gray-800 mb-6 flex items-center">
+                <span class="w-8 h-8 bg-emerald-100 text-emerald-600 rounded-full flex items-center justify-center mr-3 text-sm">1</span>
+                Personal Information
+            </h3>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-1">Full Name *</label>
+                    <input type="text" name="name" required class="form-input" placeholder="e.g. Rajan Krishnan">
+                </div>
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-1">Phone Number *</label>
+                    <input type="tel" name="phone" required pattern="[0-9]{10}" title="10 digit phone number" class="form-input" placeholder="e.g. 9876543210">
+                </div>
+            </div>
+        </div>
+
+        <!-- Section 2: Address Details -->
+        <div class="bg-white rounded-2xl shadow-sm p-6">
+            <h3 class="text-lg font-bold text-gray-800 mb-6 flex items-center">
+                <span class="w-8 h-8 bg-emerald-100 text-emerald-600 rounded-full flex items-center justify-center mr-3 text-sm">2</span>
+                Address Details
+            </h3>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div class="md:col-span-2">
+                    <label class="block text-sm font-medium text-gray-700 mb-1">House Name / No *</label>
+                    <input type="text" name="house_name" required class="form-input" placeholder="e.g. Sreelakshmi House">
+                </div>
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-1">Village *</label>
+                    <input type="text" name="village" required class="form-input" placeholder="e.g. Perumbavoor">
+                </div>
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-1">District *</label>
+                    <input type="text" name="district" required class="form-input" value="Ernakulam">
+                </div>
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-1">State *</label>
+                    <input type="text" name="state" required class="form-input" value="Kerala">
+                </div>
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-1">Pincode *</label>
+                    <input type="text" name="pincode" required pattern="[0-9]{6}" title="6 digit pincode" class="form-input" placeholder="683542">
+                </div>
+            </div>
+        </div>
+
+        <!-- Section 3: Bank Details -->
+        <div class="bg-white rounded-2xl shadow-sm p-6">
+            <h3 class="text-lg font-bold text-gray-800 mb-6 flex items-center">
+                <span class="w-8 h-8 bg-emerald-100 text-emerald-600 rounded-full flex items-center justify-center mr-3 text-sm">3</span>
+                Bank Details (for payments)
+            </h3>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-1">Account Number *</label>
+                    <input type="text" name="account_number" required class="form-input" placeholder="e.g. 1234567890">
+                </div>
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-1">IFSC Code *</label>
+                    <input type="text" name="ifsc_code" required class="form-input" placeholder="e.g. SBI0001234">
+                </div>
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-1">Bank Name *</label>
+                    <input type="text" name="bank_name" required class="form-input" placeholder="e.g. State Bank of India">
+                </div>
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-1">Branch *</label>
+                    <input type="text" name="branch" required class="form-input" placeholder="e.g. Perumbavoor">
+                </div>
+            </div>
+        </div>
+
+        <div class="flex items-center justify-end space-x-4">
+            <button type="reset" class="px-6 py-3 text-sm font-medium text-gray-600 hover:text-gray-800">Reset Form</button>
+            <button type="submit" class="btn btn-primary px-10 py-3 shadow-lg shadow-emerald-200">
+                Save Farmer Profile
+            </button>
+        </div>
+    </form>
+</div>
+{% endblock %}

@@ -1,0 +1,168 @@
+/* Custom styles for Milk Society Application */
+
+:root {
+    --primary-green: #059669;
+    --secondary-green: #10B981;
+}
+
+body {
+    background-color: #F3F4F6 !important;
+    color: #1F2937 !important;
+    font-family: 'Inter', system-ui, -apple-system, sans-serif !important;
+}
+
+/* Sidebar Styling */
+.sidebar {
+    width: 260px !important;
+    height: 100vh !important;
+    background-color: #ffffff !important;
+    border-right: 1px solid #e5e7eb !important;
+    position: fixed !important;
+    left: 0 !important;
+    top: 0 !important;
+    z-index: 50 !important;
+    transition: all 0.3s ease !important;
+    display: flex !important;
+    flex-direction: column !important;
+}
+
+.sidebar-link {
+    display: flex !important;
+    align-items: center !important;
+    padding: 0.75rem 1rem !important;
+    color: #4B5563 !important;
+    border-radius: 0.5rem !important;
+    margin: 0.25rem 0.75rem !important;
+    transition: all 0.2s !important;
+    text-decoration: none !important;
+}
+
+.sidebar-link:hover {
+    background-color: #F0FDF4 !important;
+    color: var(--primary-green) !important;
+}
+
+.sidebar-link.active {
+    background-color: #059669 !important;
+    color: white !important;
+}
+
+/* Main Content Area */
+.main-content {
+    margin-left: 260px !important;
+    padding: 2rem !important;
+    min-height: 100vh !important;
+    display: block !important;
+}
+
+/* Cards */
+.stat-card {
+    background: white;
+    border-radius: 0.75rem;
+    padding: 1.5rem;
+    box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.1), 0 1px 2px 0 rgba(0, 0, 0, 0.06);
+    transition: transform 0.2s;
+}
+
+.stat-card:hover {
+    transform: translateY(-2px);
+}
+
+/* Tables */
+.table-container {
+    background: white;
+    border-radius: 0.75rem;
+    overflow: hidden;
+    box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.1);
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+th {
+    background-color: #F9FAFB;
+    color: #6B7280;
+    font-weight: 600;
+    text-transform: uppercase;
+    font-size: 0.75rem;
+    letter-spacing: 0.05em;
+    padding: 0.75rem 1.5rem;
+    text-align: left;
+}
+
+td {
+    padding: 1rem 1.5rem;
+    border-bottom: 1px solid #F3F4F6;
+}
+
+tr:hover {
+    background-color: #F9FAFB;
+}
+
+/* Form Styling */
+.form-input {
+    width: 100%;
+    border-radius: 0.375rem;
+    border: 1px solid #D1D5DB;
+    padding: 0.5rem 0.75rem;
+    outline: none;
+    transition: border-color 0.2s;
+}
+
+.form-input:focus {
+    border-color: var(--primary-green);
+    ring: 2px var(--secondary-green);
+}
+
+/* Buttons */
+.btn {
+    padding: 0.5rem 1rem;
+    border-radius: 0.375rem;
+    font-weight: 500;
+    transition: all 0.2s;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.btn-primary {
+    background-color: var(--primary-green);
+    color: white;
+}
+
+.btn-primary:hover {
+    background-color: #047857;
+}
+
+/* Toasts */
+#toast-container {
+    position: fixed;
+    top: 1rem;
+    right: 1rem;
+    z-index: 100;
+}
+
+.toast {
+    padding: 1rem 1.5rem;
+    border-radius: 0.5rem;
+    margin-bottom: 0.5rem;
+    color: white;
+    display: flex;
+    align-items: center;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+    animation: slideIn 0.3s ease-out;
+}
+
+@keyframes slideIn {
+    from { transform: translateX(100%); opacity: 0; }
+    to { transform: translateX(0); opacity: 1; }
+}
+
+/* PDF Template Styles */
+.pdf-container {
+    padding: 40px;
+    background: white;
+    font-family: Arial, sans-serif;
+}

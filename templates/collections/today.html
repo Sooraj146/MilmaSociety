@@ -1,0 +1,87 @@
+{% extends "base.html" %}
+
+{% block title %}Today's Collection{% endblock %}
+{% block header %}Daily Collection Log{% endblock %}
+
+{% block content %}
+<!-- Summary Stats -->
+<div class="grid grid-cols-1 md:grid-cols-4 gap-6 mb-8">
+    <div class="stat-card">
+        <h3 class="text-gray-500 text-xs font-bold uppercase tracking-wider mb-1">Total Liters</h3>
+        <p class="text-2xl font-black text-gray-800">{{ stats.total_liters|round(1) }} L</p>
+    </div>
+    <div class="stat-card">
+        <h3 class="text-gray-500 text-xs font-bold uppercase tracking-wider mb-1">Morning</h3>
+        <p class="text-2xl font-black text-green-600">{{ stats.morning_liters|round(1) }} L</p>
+    </div>
+    <div class="stat-card">
+        <h3 class="text-gray-500 text-xs font-bold uppercase tracking-wider mb-1">Evening</h3>
+        <p class="text-2xl font-black text-purple-600">{{ stats.evening_liters|round(1) }} L</p>
+    </div>
+    <div class="stat-card">
+        <h3 class="text-gray-500 text-xs font-bold uppercase tracking-wider mb-1">Farmers</h3>
+        <p class="text-2xl font-black text-gray-800">{{ stats.farmer_count }}</p>
+    </div>
+</div>
+
+<!-- Collection Table -->
+<div class="bg-white rounded-2xl shadow-sm overflow-hidden">
+    <div class="px-6 py-5 border-b border-gray-100 flex items-center justify-between">
+        <h3 class="text-lg font-bold text-gray-800">Collection Entries ({{ now.strftime('%d-%m-%Y') if now else '' }})</h3>
+        <div class="flex space-x-2">
+            <a href="{{ url_for('collection_add') }}" class="btn btn-primary text-sm py-2">
+                <i class="fas fa-plus mr-2"></i> Add Entry
+            </a>
+        </div>
+    </div>
+    <div class="overflow-x-auto">
+        <table class="min-w-full">
+            <thead>
+                <tr>
+                    <th>Time</th>
+                    <th>Farmer Name</th>
+                    <th>Shift</th>
+                    <th>Liters</th>
+                    <th>Fat %</th>
+                    <th>Grade</th>
+                    <th class="text-right">Amount</th>
+                </tr>
+            </thead>
+            <tbody class="divide-y divide-gray-100">
+                {% for entry in entries %}
+                <tr class="hover:bg-gray-50 transition-colors">
+                    <td class="text-xs font-medium text-gray-400">
+                        {{ entry.collection.recorded_at.strftime('%H:%M %p') }}
+                    </td>
+                    <td>
+                        <div class="flex items-center">
+                            <span class="text-sm font-bold text-gray-900">{{ entry.name }}</span>
+                            <span class="ml-2 text-xs text-gray-400 font-mono">({{ entry.farmer_id }})</span>
+                        </div>
+                    </td>
+                    <td>
+                        <span class="px-2.5 py-1 text-xs font-bold rounded-full uppercase tracking-tighter {{ 'bg-green-100 text-green-700' if entry.collection.shift == 'morning' else 'bg-purple-100 text-purple-700' }}">
+                            {{ entry.collection.shift }}
+                        </span>
+                    </td>
+                    <td class="text-sm font-bold text-gray-700">{{ entry.collection.quantity_liters }} L</td>
+                    <td class="text-sm text-gray-600">{{ entry.collection.fat_content }}%</td>
+                    <td>
+                        <span class="text-xs font-black {{ 'text-green-600' if 'A' in entry.collection.quality_grade else 'text-amber-600' }}">
+                            {{ entry.collection.quality_grade }}
+                        </span>
+                    </td>
+                    <td class="text-sm font-black text-gray-900 text-right">₹{{ entry.collection.amount|round(2) }}</td>
+                </tr>
+                {% else %}
+                <tr>
+                    <td colspan="7" class="px-6 py-12 text-center text-gray-400 italic">
+                        No collections recorded yet for today.
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}
